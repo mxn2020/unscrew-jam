@@ -1,0 +1,58 @@
+{
+  "boards": [
+    {
+      "id": "lid",
+      "name": "Lid",
+      "budget": 5,
+      "plates": [
+        { "id": "a", "layer": 2, "x": 36, "y": 36, "w": 288, "h": 250, "tone": "b", "pins": ["s1", "s2"] },
+        { "id": "b", "layer": 1, "x": 70, "y": 170, "w": 220, "h": 160, "tone": "a", "pins": ["s3", "s4"] }
+      ],
+      "screws": [
+        { "id": "s1", "n": 1, "x": 100, "y": 90, "plateId": "a" },
+        { "id": "s2", "n": 2, "x": 260, "y": 90, "plateId": "a" },
+        { "id": "s3", "n": 3, "x": 130, "y": 250, "plateId": "b" },
+        { "id": "s4", "n": 4, "x": 230, "y": 250, "plateId": "b" }
+      ]
+    },
+    {
+      "id": "stack",
+      "name": "Stack",
+      "budget": 8,
+      "plates": [
+        { "id": "c", "layer": 3, "x": 30, "y": 28, "w": 300, "h": 180, "tone": "c", "pins": ["s1", "s2"] },
+        { "id": "b", "layer": 2, "x": 50, "y": 140, "w": 260, "h": 200, "tone": "b", "pins": ["s3", "s4"] },
+        { "id": "a", "layer": 1, "x": 80, "y": 240, "w": 200, "h": 140, "tone": "a", "pins": ["s5", "s6"] }
+      ],
+      "screws": [
+        { "id": "s1", "n": 1, "x": 90, "y": 80, "plateId": "c" },
+        { "id": "s2", "n": 2, "x": 270, "y": 80, "plateId": "c" },
+        { "id": "s3", "n": 3, "x": 110, "y": 190, "plateId": "b" },
+        { "id": "s4", "n": 4, "x": 250, "y": 190, "plateId": "b" },
+        { "id": "s5", "n": 5, "x": 130, "y": 310, "plateId": "a" },
+        { "id": "s6", "n": 6, "x": 230, "y": 310, "plateId": "a" }
+      ]
+    },
+    {
+      "id": "cross",
+      "name": "Cross",
+      "budget": 11,
+      "plates": [
+        { "id": "cap", "layer": 4, "x": 100, "y": 24, "w": 160, "h": 140, "tone": "d", "pins": ["s1"] },
+        { "id": "left", "layer": 3, "x": 28, "y": 100, "w": 160, "h": 280, "tone": "b", "pins": ["s2", "s4"] },
+        { "id": "right", "layer": 3, "x": 172, "y": 100, "w": 160, "h": 280, "tone": "c", "pins": ["s3", "s5"] },
+        { "id": "base", "layer": 1, "x": 70, "y": 250, "w": 220, "h": 140, "tone": "a", "pins": ["s6", "s7", "s8"] }
+      ],
+      "screws": [
+        { "id": "s1", "n": 1, "x": 180, "y": 58, "plateId": "cap" },
+        { "id": "s2", "n": 2, "x": 130, "y": 140, "plateId": "left" },
+        { "id": "s3", "n": 3, "x": 230, "y": 140, "plateId": "right" },
+        { "id": "s4", "n": 4, "x": 70, "y": 230, "plateId": "left" },
+        { "id": "s5", "n": 5, "x": 290, "y": 230, "plateId": "right" },
+        { "id": "s6", "n": 6, "x": 110, "y": 330, "plateId": "base" },
+        { "id": "s7", "n": 7, "x": 180, "y": 360, "plateId": "base" },
+        { "id": "s8", "n": 8, "x": 250, "y": 330, "plateId": "base" }
+      ]
+    }
+  ]
+}

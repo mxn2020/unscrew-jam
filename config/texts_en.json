@@ -1,0 +1,15 @@
+{
+  "title": "Unscrew Jam",
+  "hintPlay": "Tap a free screw, or press its number. A blocked tap spends a move.",
+  "hintBlocked": "That screw is under a plate.",
+  "hintFreed": "Plate off. Newly freed screws can turn.",
+  "hintUnscrewed": "Unscrewed.",
+  "hintClear": "Board clear.",
+  "winTitle": "All boards clear",
+  "loseTitle": "Out of moves",
+  "restart": "Restart",
+  "moves": "Moves",
+  "board": "Board",
+  "best": "Best",
+  "run": "Run"
+}
