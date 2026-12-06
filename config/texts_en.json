@@ -1,7 +1,7 @@
 {
   "title": "Unscrew Jam",
-  "hintPlay": "Tap a free screw, or press its number. A blocked tap spends a move.",
-  "hintBlocked": "That screw is under a plate.",
+  "hintPlay": "Free screws are bright. Tap one, or press its number.",
+  "hintBlocked": "Locked: a plate sits on top. Unscrew the top plate first.",
   "hintFreed": "Plate off. Newly freed screws can turn.",
   "hintUnscrewed": "Unscrewed.",
   "hintClear": "Board clear.",
@@ -11,5 +11,14 @@
   "moves": "Moves",
   "board": "Board",
   "best": "Best",
-  "run": "Run"
+  "run": "Run",
+  "hintFirst": "Start with screw 1 or 2: nothing covers them.",
+  "hintFree": "Locked! That one was free. Unscrew the top plate first.",
+  "start": "Start",
+  "step1": "Tap a bright screw (or press its number) to unscrew it.",
+  "step2": "A plate falls off when all its screws are out. That unlocks the screws below it.",
+  "step3": "Locked screws have a padlock. Tapping one wastes a move. Clear every board.",
+  "sound": "Sound",
+  "par": "par",
+  "readyTitle": "Unscrew Jam"
 }

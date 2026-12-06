@@ -13,6 +13,7 @@ export function fresh(best: number | null): RunState {
     totalMoves: 0,
     best,
     phase: "play",
+    freePass: 1,
   };
 }
 
@@ -70,6 +71,7 @@ export function migrate(data: Partial<RunState>): RunState | null {
     totalMoves: data.totalMoves,
     best,
     phase: data.phase,
+    freePass: typeof data.freePass === "number" ? data.freePass : 0,
   };
 }
 

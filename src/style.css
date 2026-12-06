@@ -47,14 +47,14 @@ html, body {
   font-size: 18px;
 }
 
-#top span, #hint {
+#top .pill, #hint {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: 12px;
   padding: 8px 12px;
 }
 
-#top span, #hint {
+#top .pill, #hint {
   margin: 0;
   font-size: 14px;
 }
@@ -64,15 +64,14 @@ html, body {
 #stage {
   flex: 1;
   min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
 }
 
 #stage svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  max-height: 62vh;
   touch-action: manipulation;
 }
 
@@ -98,7 +97,8 @@ button.alt { background: var(--brand-accent); color: var(--brand-on-accent); }
 button.blocked {
   background: var(--brand-surface);
   color: var(--brand-text);
-  border: 2px solid var(--brand-danger);
+  border: 2px dashed var(--brand-muted);
+  opacity: 0.8;
 }
 button.free { background: var(--brand-primary); color: var(--brand-on-primary); }
 
@@ -108,7 +108,7 @@ button.free { background: var(--brand-primary); color: var(--brand-on-primary); 
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(420px, calc(100% - 24px));
+  width: min(380px, calc(100% - 24px));
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: 16px;
@@ -116,34 +116,58 @@ button.free { background: var(--brand-primary); color: var(--brand-on-primary); 
 }
 
 #panel[hidden] { display: none; }
-#panel h2 { margin: 0 0 8px; font-size: 18px; }
+#panel h2 { margin: 0 0 8px; font-size: 22px; }
+#panel ol { margin: 0 0 12px; padding-inline-start: 22px; display: grid; gap: 8px; }
+#panel .big { width: 100%; min-height: 50px; font-size: 18px; font-weight: 700; }
 #panel p { margin: 0 0 12px; color: var(--brand-muted); }
 
 .bench { fill: var(--brand-surface); stroke: var(--brand-border); stroke-width: 2; }
 .hole { fill: var(--brand-text); opacity: 0.35; }
-.plate { pointer-events: none; }
+.plate { pointer-events: none; filter: drop-shadow(0 7px 7px rgba(18, 26, 43, 0.4)); }
 .plate rect { stroke: var(--brand-text); stroke-width: 2; }
-.plate .inset { fill: none; stroke: var(--brand-on-primary); stroke-width: 3; opacity: 0.55; }
-.tone-a > rect:first-child { fill: var(--brand-accent); opacity: 0.9; }
-.tone-b > rect:first-child { fill: var(--brand-primary); opacity: 0.9; }
-.tone-c > rect:first-child { fill: var(--brand-danger); opacity: 0.9; }
-.tone-d > rect:first-child { fill: var(--brand-warning); opacity: 0.9; }
+.plate .inset { fill: none; stroke: #ffffff; stroke-width: 3; opacity: 0.45; }
+.tone-a > rect:first-child { fill: #3fbf86; }
+.tone-b > rect:first-child { fill: #3d78e0; }
+.tone-c > rect:first-child { fill: #e0566c; }
+.tone-d > rect:first-child { fill: #f0b53a; }
 .screw { cursor: pointer; }
 .screw .hit { fill: transparent; }
 .screw .head { fill: #d5dbe6; stroke: var(--brand-text); stroke-width: 2; }
-.screw.blocked .head { fill: var(--brand-muted); }
-.screw .slot, .screw .lock { fill: var(--brand-text); pointer-events: none; }
+.screw.blocked .head { fill: rgba(18, 26, 43, 0.72); stroke: #ffffff; stroke-dasharray: 5 4; stroke-width: 3; }
+.screw .slot { fill: var(--brand-text); pointer-events: none; }
+.screw .lock { fill: #ffffff; stroke: #ffffff; stroke-width: 2; pointer-events: none; }
 .screw text {
   fill: var(--brand-text);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
   text-anchor: middle;
   pointer-events: none;
 }
-.screw.blocked text { fill: var(--brand-danger); }
+.screw.blocked text { fill: #ffffff; font-size: 12px; stroke: none; }
+.screw.shake { animation: shake 0.4s; }
+@keyframes shake { 20% { transform: translateX(-6px); } 60% { transform: translateX(6px); } }
+.screw.shake .head { stroke: var(--brand-danger); }
 
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   #top strong { font-size: 16px; }
   #hint { font-size: 13px; }
-  #stage svg { max-height: 54vh; }
+  #top .plates, #top .pill:nth-of-type(3) { display: none; }
+}
+#hint.quiet { visibility: hidden; }
+#bar button { flex: 1 1 56px; min-height: 52px; font-size: 18px; font-weight: 700; }
+#mute { background: var(--brand-surface); border: 1px solid var(--brand-border); font-size: 18px; padding: 4px 10px; color: inherit; }
+
+/* Desktop and tablet landscape: the board takes the whole left side, the HUD and number pad sit in a right column (16:9). */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  #app { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-rows: auto auto 1fr auto; grid-template-areas: "stage top" "stage hint" "stage ." "stage bar"; gap: 12px 20px; padding: 16px 20px; align-items: start; }
+  #stage { grid-area: stage; align-self: stretch; }
+  #top { grid-area: top; }
+  #top strong { width: 100%; font-size: 30px; }
+  #top .pill { font-size: 17px; padding: 8px 14px; }
+  #hint { grid-area: hint; font-size: 17px; }
+  #bar { grid-area: bar; align-self: end; }
+  #bar button { min-height: 64px; font-size: 22px; }
 }

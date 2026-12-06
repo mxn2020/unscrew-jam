@@ -32,6 +32,15 @@ export interface BoardsFile {
 }
 
 export interface Texts {
+  hintFirst: string;
+  hintFree: string;
+  start: string;
+  step1: string;
+  step2: string;
+  step3: string;
+  sound: string;
+  par: string;
+  readyTitle: string;
   title: string;
   hintPlay: string;
   hintBlocked: string;
@@ -57,4 +66,5 @@ export interface RunState {
   totalMoves: number;
   best: number | null;
   phase: Phase;
+  freePass: number;
 }
