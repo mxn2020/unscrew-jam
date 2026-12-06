@@ -1,9 +1,21 @@
+export interface Hooks {
+  start: () => void;
+  mute: () => void;
+}
+
+let hooks: Hooks = { start: () => {}, mute: () => {} };
+let started = (): boolean => true;
+
 export function bindInput(
   onScrew: (id: string) => void,
   onRestart: () => void,
   playing: () => boolean,
   screwIdForNumber: (n: number) => string | null,
+  extra: Hooks,
+  isStarted: () => boolean,
 ): void {
+  hooks = extra;
+  started = isStarted;
   document.addEventListener("click", (event) => {
     onClick(event, onScrew, onRestart, playing);
   });
@@ -23,11 +35,20 @@ function onClick(
     return;
   }
   const action = target.closest("[data-action]");
-  if (action instanceof Element && action.getAttribute("data-action") === "restart") {
+  const kind = action instanceof Element ? action.getAttribute("data-action") : null;
+  if (kind === "restart") {
     onRestart();
     return;
   }
-  if (!playing()) {
+  if (kind === "start") {
+    hooks.start();
+    return;
+  }
+  if (kind === "mute") {
+    hooks.mute();
+    return;
+  }
+  if (!playing() || !started()) {
     return;
   }
   const screw = target.closest("[data-screw]");
@@ -51,13 +72,16 @@ function onKey(
   if (event.repeat) {
     return;
   }
-  if (event.key === "Enter") {
-    if (!playing()) {
+  if (event.key === "Enter" || event.key === " ") {
+    if (!started()) {
+      event.preventDefault();
+      hooks.start();
+    } else if (!playing()) {
       onRestart();
     }
     return;
   }
-  if (!playing()) {
+  if (!playing() || !started()) {
     return;
   }
   const n = fromKey(event.code);

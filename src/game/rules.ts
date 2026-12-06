@@ -1,7 +1,7 @@
 import { boardAt, boards } from "./config";
 import type { BoardDef, PlateDef, RunState, ScrewDef } from "./types";
 
-export type TurnNote = "blocked" | "unscrewed" | "freed" | "clear" | "win" | "lose" | "ignore";
+export type TurnNote = "blocked" | "freeblock" | "unscrewed" | "freed" | "clear" | "win" | "lose" | "ignore";
 
 export interface Turn {
   state: RunState;
@@ -65,10 +65,14 @@ function moved(state: RunState, removed: string[]): RunState {
     totalMoves: state.totalMoves,
     best: state.best,
     phase: state.phase,
+    freePass: state.freePass,
   };
 }
 
 function finishBlocked(state: RunState, board: BoardDef): Turn {
+  if (state.boardIndex === 0 && state.freePass > 0) {
+    return { state: { ...state, freePass: state.freePass - 1 }, note: "freeblock" };
+  }
   const spent = moved(state, [...state.removed]);
   if (spent.moves >= board.budget) {
     return { state: { ...spent, phase: "lose" }, note: "lose" };
